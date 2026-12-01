@@ -82,7 +82,7 @@
       z-index: 10;
     }
 
-    /* Side Drawer Navigation Menu (Opens from Right) */
+    /* Side Drawer Navigation Menu */
     .drawer-overlay {
       position: fixed;
       top: 0;
@@ -152,6 +152,48 @@
       display: block;
     }
 
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .drawer-links a {
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-block;
+    }
+
+    .drawer-links a:hover {
+      color: var(--text-primary);
+      opacity: 1;
+    }
+
+    .drawer-social {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .drawer-social .social-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--text-primary);
+    }
+
     /* Main Content */
     main {
       flex: 1;
@@ -179,17 +221,35 @@
     }
 
     .archive-list {
-      list-style: none;
       border-top: 1px solid var(--border-color);
     }
 
     .archive-item {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .archive-summary {
+      list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
       padding: 1.15rem 0;
-      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .archive-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .archive-summary:hover .archive-title {
+      opacity: 0.6;
+    }
+
+    .archive-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
     }
 
     .archive-date {
@@ -199,9 +259,65 @@
       white-space: nowrap;
     }
 
-    .archive-title {
-      font-size: 1.05rem;
-      font-weight: 500;
+    .archive-body {
+      padding: 0.5rem 0 2rem;
+    }
+
+    .post-media {
+      margin: 1.25rem 0 1.5rem;
+      text-align: center;
+    }
+
+    .post-media img {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      border-radius: 2px;
+      filter: grayscale(100%);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .post-content {
+      text-align: justify;
+      text-justify: inter-word;
+      font-size: 0.98rem;
+      color: #d1d1d1;
+    }
+
+    .post-content p {
+      margin-bottom: 1.25rem;
+    }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      margin: 1.5rem 0;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .audio-embed {
+      width: 100%;
+      margin: 1.5rem 0;
+      overflow: hidden;
+    }
+
+    .audio-embed iframe {
+      width: 100% !important;
+      max-width: 100%;
+      border: 0;
     }
 
     /* Footer & Social Icons */
@@ -241,10 +357,8 @@
 </head>
 <body>
 
-  <!-- Drawer Overlay Backdrop -->
   <div class="drawer-overlay" id="drawer-overlay"></div>
 
-  <!-- Right Side Drawer Navigation -->
   <aside class="side-drawer" id="side-drawer" aria-label="Main Navigation">
     <button class="close-menu" id="close-menu" aria-label="Close menu">&times;</button>
     <nav>
@@ -254,6 +368,26 @@
         <li><a href="about.html">About</a></li>
       </ul>
     </nav>
+
+    <div class="drawer-footer">
+      <ul class="drawer-links">
+        <li><a href="https://www.severling.com" target="_blank" rel="noopener noreferrer">SEVERLING</a></li>
+      </ul>
+      <div class="drawer-social">
+        <a href="https://www.facebook.com/josephbeatymusic/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.5C10 7.01 11.49 5.6 13.77 5.6c1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 3h-2.33v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/josephbeaty/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@JosephBeatyMusic" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://josephbeaty.bandcamp.com/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Bandcamp">
+          <svg viewBox="0 0 24 24"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
+        </a>
+      </div>
+    </div>
   </aside>
 
   <div class="container">
@@ -268,31 +402,21 @@
         <div class="page-meta">Index</div>
       </div>
 
-      <ul class="archive-list">
-        <li class="archive-item">
-          <a href="index.html" class="archive-title">Reflections on Silence</a>
-          <span class="archive-date">2026.12.01</span>
-        </li>
-        <!-- Add future posts above or below as new entries are published -->
-      </ul>
+      <div class="archive-list" id="archive-list"></div>
     </main>
 
     <footer>
       <div class="social-links">
-        <!-- Facebook -->
-        <a href="https://www.facebook.com/josephbeatymusic/" class="social-icon" target="_blank" aria-label="Facebook">
+        <a href="https://www.facebook.com/josephbeatymusic/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
           <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.5C10 7.01 11.49 5.6 13.77 5.6c1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 3h-2.33v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
         </a>
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/josephbeaty/" class="social-icon" target="_blank" aria-label="Instagram">
+        <a href="https://www.instagram.com/josephbeaty/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
-        <!-- YouTube -->
-        <a href="https://www.youtube.com/@JosephBeatyMusic" class="social-icon" target="_blank" aria-label="YouTube">
+        <a href="https://www.youtube.com/@JosephBeatyMusic" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
           <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </a>
-        <!-- Bandcamp -->
-        <a href="https://josephbeaty.bandcamp.com/" class="social-icon" target="_blank" aria-label="Bandcamp">
+        <a href="https://josephbeaty.bandcamp.com/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Bandcamp">
           <svg viewBox="0 0 24 24"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
         </a>
       </div>
@@ -300,6 +424,7 @@
     </footer>
   </div>
 
+  <script src="posts.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const openBtn = document.getElementById("open-menu");
@@ -320,6 +445,36 @@
       if (openBtn) openBtn.addEventListener("click", openMenu);
       if (closeBtn) closeBtn.addEventListener("click", closeMenu);
       if (overlay) overlay.addEventListener("click", closeMenu);
+
+      if (typeof POSTS !== "undefined") {
+        const listEl = document.getElementById("archive-list");
+        const targetId = decodeURIComponent(window.location.hash.replace("#", ""));
+
+        listEl.innerHTML = POSTS.map((post) => {
+          const mediaHtml = post.image
+            ? `<div class="post-media"><img src="${post.image}" alt="${post.imageAlt || post.title}"></div>`
+            : "";
+          const isOpen = post.id === targetId ? " open" : "";
+
+          return `
+            <details class="archive-item" id="${post.id}"${isOpen}>
+              <summary class="archive-summary">
+                <span class="archive-title">${post.title}</span>
+                <span class="archive-date">${post.archiveDate}</span>
+              </summary>
+              <div class="archive-body">
+                ${mediaHtml}
+                <div class="post-content">${post.content}</div>
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        if (targetId) {
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }
     });
   </script>
 </body>
