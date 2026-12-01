@@ -1,14 +1,5 @@
 const POSTS = [
   {
-  id: "test-post",
-  title: "Test Post",
-  date: "December 1, 2026",
-  archiveDate: "2026.12.01",
-  image: "",
-  imageAlt: "",
-  content: "<p>Quick test to verify automatic archiving.</p>"
-},
-  {
     id: "reflections-on-silence",
     title: "Reflections on Silence",
     date: "December 1, 2026",
